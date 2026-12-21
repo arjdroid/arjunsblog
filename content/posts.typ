@@ -8,11 +8,12 @@
 
 //#import "posts/2026-12-01-graphics-fun.typ" as graphics-fun
 //#import "posts/2026-11-24-silicon-swill.typ" as silicon-swill
-#import "posts/2026-09-21-typst-sitegen.typ" as typst-sitegen
-#import "posts/2026-06-12-data-portability.typ" as data-portability
-#import "posts/2026-03-21-satan-apple.typ" as satan-apple
-#import "posts/2026-02-12-greedy-tragedy.typ" as greedy-tragedy
-#import "posts/2025-08-31-linux-desktop.typ" as linux-desktop
+#import "posts/logic-lean.typ" as logic-lean
+#import "posts/typst-sitegen.typ" as typst-sitegen
+#import "posts/data-portability.typ" as data-portability
+#import "posts/satan-apple.typ" as satan-apple
+#import "posts/greedy-tragedy.typ" as greedy-tragedy
+#import "posts/linux-desktop.typ" as linux-desktop
 
 // List the modules themselves; `.post` is unwrapped here so it cannot be
 // forgotten at a call site.
