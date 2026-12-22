@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Realisations with Logic (in Lean) · Arjun's Blog</title><meta name="description" content="Why didn't I do this earlier?"><meta name="authors" content="Arjun Singh"><style>/* Alignment */
+mtable.right-align mtd,
+mtable mtd.right-align,
+mtable.left-align mtd.right-align,
+mtable.aligned mtd:nth-child(odd) {
+  justify-items: end;
+  text-align: right;
+}
+mtable.cases mtd,
+mtable.left-align mtd,
+mtable mtd.left-align,
+mtable.aligned mtd:nth-child(even),
+math:is(:not([display])) > mtable.multiline-equation mtd {
+  justify-items: start;
+  text-align: left;
+}
+mtable.cases mtd,
+mtable.aligned mtd,
+mtable mtd.flushed,
+mtable mtd.left-flush {
+  padding-left: 0;
+}
+mtable.cases mtd,
+mtable.aligned mtd,
+mtable mtd.flushed,
+mtable mtd.right-flush {
+  padding-right: 0;
+}
+
+/* Tables */
+mtable {
+  math-style: inherit;
+}
+mtd {
+  math-depth: auto-add;
+  math-style: compact;
+  math-shift: compact;
+}
+
+/* Equations */
+mtable.multiline-equation mtd {
+  math-depth: inherit;
+  math-style: inherit;
+  math-shift: inherit;
+  padding: 0;
+}
+math > mtable.multiline-equation mtr:not(:last-child) mtd {
+  padding-bottom: 0.5em;
+}
+
+/* Fractions */
+mfrac {
+  padding-inline: 0;
+  margin-inline: 0.1em;
+}
+
+/* Accents */
+mover[accent="true" i] > :first-child {
+  font-feature-settings: "dtls";
+}
+mover.dotted[accent="true" i] > :first-child {
+  font-feature-settings: "dtls" 0;
+}
+
+/* Other rules for scriptlevel, displaystyle and math-shift */
+munder > :nth-child(2),
+munderover > :nth-child(2) {
+  math-shift: compact
+}
+munder[accentunder="true" i] > :not(:first-child),
+mover[accent="true" i] > :not(:first-child) {
+  math-depth: inherit;
+  math-style: inherit;
+  math-shift: inherit;
+}</style></head><body><link rel="stylesheet" href="../../style.css"><link rel="icon" href="../../favicon.svg"><link rel="alternate" type="application/atom+xml" title="Arjun's Blog feed" href="../../feed.xml"><div class="documentwrapper"><div class="bodycontent"><div class="related top"><ul><li class="older"><a href="../../posts/typst-sitegen/">Static Site Generation with Typst →</a></li></ul></div><main><article class="post"><header class="post-header"><h1>Realisations with Logic (in Lean)</h1><p class="post-meta"><time datetime="2026-12-21">December 21, 2026</time> <span class="tags">#formal methods #logic</span></p></header><p>Coming home for winter break, I decided to play <a href="https://adam.math.hhu.de/g/trequetrum/lean4game-logic">A Lean Intro to Logic</a> for fun. I really enjoyed it, and it made me realise that I took my proofs / logic / mathematical rigour coursework in the wrong order.</p><blockquote><p>At the end of my first year, I took my Computer Science department’s introductory ‘Discrete Mathematics’ course. I didn’t really understand what was going on or why we were so obsessed with “showing both directions”. In my second year, going through graph theory then algorithms, I started to get some idea of what was going on on, and liked it.</p><p>However, it was only at the end of second year where I took my Theory of Computation course and the Math department’s ‘Mathematical Reasoning’ class that I really started to appreciate the beauty of really proving something, though still somewhat stumbling around. Now partway through my third year, I’ve finished my Philosophy department’s upper division logic coursework and I feel like a wizard summoning truth through weird incantations like <em>modus tollendo ponens</em>.</p></blockquote><p>Maybe it shouldn’t have taken a random Lean4 game to realise it, but I feel like I did it all backwards. How to reason about proofs in Logic should have been the first course I took in this cluster, building sturdy foundations upon which the rest of this knowledge would have slotted in. It certainly didn’t help that I was pretty lost on what I actually wanted to do for the first couple of years.</p><p>After having an underlying understanding of TFL and FOL proofs in the Fitch system from my philosophy coursework (and <s>practicing</s> procrastinating on <a href="https://carnap.io">Carnap</a>, the Haskell-based proof assistant for teaching introductory logic), making the jump to Lean was way easier because I was not tripping over myself on proof structure but just enjoying figuring out how to supply the proof terms.</p><p>It also drives home the ideas of completeness and soundness of proof systems since I can compare two systems I know side by side! Here are two proofs of the same theorem: <math><mrow><mo>(</mo><mrow><mrow><mo>(</mo><mrow><mi>𝑃</mi><mo>∧</mo><mi>𝑄</mi></mrow><mo>)</mo></mrow><mo stretchy="false">↔</mo><mrow><mo>(</mo><mrow><mi>𝑅</mi><mo>∧</mo><mi>𝑄</mi></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow><mo stretchy="false">↔</mo><mrow><mo>(</mo><mrow><mi>𝑄</mi><mo stretchy="false">→</mo><mrow><mo>(</mo><mrow><mi>𝑃</mi><mo stretchy="false">↔</mo><mi>𝑅</mi></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow></math>. You might notice that the structure of the Lean one and the Fitch one match quite closely.</p><pre><code data-lang="lean"><span style="color: #d73948">example</span> (P Q R : <span style="color: #d73948">Prop</span>): (P ∧ Q ↔ R ∧ Q) ↔ Q → (P ↔ R)  := <span style="color: #d73948">by</span>
+  <span style="color: #d73948">have</span> h1 : ((P ∧ Q) ↔ (R ∧ Q)) → (Q → (P ↔ R)) :=
+    <span style="color: #d73948">fun</span> (b1 : (P ∧ Q) ↔ (R ∧ Q)) => <span style="color: #d73948">fun</span> (q1 : Q) =>
+      ⟨<span style="color: #d73948">fun</span> p1 => and_left (b1.mp (and_intro p1 q1)),
+      <span style="color: #d73948">fun</span> r1 => and_left (b1.mpr (and_intro r1 q1))⟩
+  <span style="color: #d73948">have</span> h2 : (Q → (P ↔ R)) → ((P ∧ Q) ↔ (R ∧ Q)) :=
+    <span style="color: #d73948">fun</span> (b2 : (Q → (P ↔ R))) =>
+      ⟨<span style="color: #d73948">fun</span> (c1 : P ∧ Q) => and_intro ((b2 (and_right c1)).mp (and_left c1)) (and_right c1),
+      <span style="color: #d73948">fun</span> (c2 : R ∧ Q) => and_intro ((b2 (and_right c2)).mpr (and_left c2)) (and_right c2)⟩
+  exact ⟨h1,h2⟩</code></pre><pre><code data-lang="carnap">∅ ⊢ ((P ∧ Q) ↔ (R ∧ Q)) ↔ (Q → (P ↔ R))
+--------------------------------------------
+ 1 │ │ (P ∧ Q) ↔ (R ∧ Q)        :AS
+ 2 │ │ │ Q                      :AS
+ 3 │ │ │ │ P                    :AS
+ 4 │ │ │ │ P ∧ Q                :∧I 2 3
+ 5 │ │ │ │ R ∧ Q                :↔E 1 4
+ 6 │ │ │ │ R                    :∧E 5
+ 7 │ │ │ --
+ 8 │ │ │ │ R                    :AS
+ 9 │ │ │ │ R ∧ Q                :∧I 2 8
+10 │ │ │ │ P ∧ Q                :↔E 1 9
+11 │ │ │ │ P                    :∧E 10
+12 │ │ │ P ↔ R                  :↔I 3-6 8-11
+13 │ │ Q → (P ↔ R)              :→I 2-12
+14 │ --
+15 │ │ Q → (P ↔ R)              :AS
+16 │ │ │ P ∧ Q                  :AS
+17 │ │ │ Q                      :∧E 16
+18 │ │ │ P ↔ R                  :→E 15 17
+19 │ │ │ P                      :∧E 16
+20 │ │ │ R                      :↔E 18 19
+21 │ │ │ R ∧ Q                  :∧I 17 20
+22 │ │ --
+23 │ │ │ R ∧ Q                  :AS
+24 │ │ │ Q                      :∧E 23
+25 │ │ │ P ↔ R                  :→E 15 24
+26 │ │ │ R                      :∧E 23
+27 │ │ │ P                      :↔E 25 26
+28 │ │ │ P ∧ Q                  :∧I 24 27
+29 │ │ (P ∧ Q) ↔ (R ∧ Q)        :↔I 16-21 23-28
+30 │ ((P ∧ Q) ↔ (R ∧ Q)) ↔ (Q → (P ↔ R))  :↔I 1-13 15-29</code></pre><p>One thing I didn’t expect is that the game provides such a nice segue to functional programming since it’s all about partial application and currying functions to construct the right proof term! That implications can be represented as functions made me laugh when I realised I was just chaining functions. It was nice to be able to do type annotations too, like I can in pencil and paper proofs.</p><p>Repeatedly typing <code>exact fun _ => ...</code> is quite fun; a lot more than just trusting the proofs an AI gives you (even if the kernel says it is worthy).</p><p>On that note, I didn’t like the redux worlds as much because overreliance on tactics is rather off-putting to me. It’s a lot less satisfying and I feel like I’m just reaching around for <code>intro</code>’s and <code>rw</code>’s in the dark rather than stringing together the functions I need myself. I’m sure there’s a better middle-ground but the redux worlds want to emphasise the power of tactics so they drag you away from it.</p><p>On that note, I’ll be working my way through some of the other games on the same server (luckily its open source so I have a backup way of playing them) as a means of procrastinating on other work I should be doing, like what initially put me onto Lean in the first place – formalising weird automata from my Theory of Computation class.</p></article></main><div class="related bottom"><ul><li class="older"><a href="../../posts/typst-sitegen/">Static Site Generation with Typst →</a></li></ul></div></div></div><div class="sidebar"><h1 class="logo"><a href="../../">Arjun's Blog</a></h1><p class="blurb">Miscellaneous Musings</p><h3>Navigation</h3><ul><li><a href="../../">Home</a></li><li><a href="../../posts/" class="current">Posts</a></li><li><a href="../../contact/">Contact</a></li></ul><h3>Recent posts</h3><ul class="recent"><li><span class="current">Realisations with Logic (in Lean)</span></li><li><a href="../../posts/typst-sitegen/">Static Site Generation with Typst</a></li><li><a href="../../posts/data-portability/">The Right to Data Portability in Health Trackers</a></li><li><a href="../../posts/satan-apple/">Just Say No? (to Satan's Apple)</a></li><li><a href="../../posts/greedy-tragedy/">Greedy Algorithms and Diachronic Tragedy</a></li></ul></div><div class="pagefooter"><div class="blogring"><a href="https://kytrinh.me/gathering/arjunsblog/prev">← prev</a> <a href="https://kytrinh.me/gathering/">gathering</a> <a href="https://kytrinh.me/gathering/arjunsblog/next">next →</a></div><div class="footer"><p><a href="../../feed.xml">RSS Feed</a></p><p><a href="https://arjuns.blog">Arjun’s Blog</a> © 2026 is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> and built with <a href="https://typst.app">Typst</a></p></div></div></body></html>
