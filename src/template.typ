@@ -152,8 +152,12 @@
   html.div(class: "pagefooter")[
     #blogring()
     #html.div(class: "footer")[
-      © #site.since #site.author ·
-      #html.a(href: url(prefix, "feed.xml"))[Feed] ·
+      #html.a(href: url(prefix, "feed.xml"))[RSS Feed]
+
+      #html.a(href: "https://arjuns.blog")[Arjun's Blog] © 2026 is licensed under #html.a(href: "https://creativecommons.org/licenses/by-sa/4.0/")[CC BY-SA 4.0] and
+      /*#html.img(src: "https://mirrors.creativecommons.org/presskit/icons/cc.svg", alt: "", style: "max-width: 1em;max-height:1em;margin-left: .2em;")
+      #html.img(src: "https://mirrors.creativecommons.org/presskit/icons/by.svg", alt: "", style: "max-width: 1em;max-height:1em;margin-left: .2em;")
+      #html.img(src: "https://mirrors.creativecommons.org/presskit/icons/sa.svg", alt: "", style: "max-width: 1em;max-height:1em;margin-left: .2em;")*/
       built with #html.a(href: "https://typst.app")[Typst]
     ]
   ]

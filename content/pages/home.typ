@@ -11,7 +11,7 @@
   //#html.h1(site.title)
   //#html.h1("Home")
   //#html.p(class: "blurb", site.tagline)
-  #html.h1("Hi, I'm Arjun (अर्जुन)")
+  #html.h1("Hi, I'm Arjun")
   //#html.h2("Recent posts")
   //#html.ul(class: "post-list", recent.map(p => post-card(prefix, p)).join())
   //#html.p(html.a(href: url(prefix, "posts/"), class: "more")[All posts →])
@@ -31,8 +31,4 @@
   = Projects (Fun)
 
   #link("https://typcraft.nxtdroid.win")[typcraft]
-
-  = Legal (Boring)
-
-  #html.a(href: "https://arjuns.blog")[Arjun's Blog] © 2026 by #html.a(href: "https://arjuns.blog/contact")[Arjun Singh] is licensed under #html.a(href: "https://creativecommons.org/licenses/by-sa/4.0/")[CC BY-SA 4.0]#html.img(src: "https://mirrors.creativecommons.org/presskit/icons/cc.svg", alt: "", style: "max-width: 1em;max-height:1em;margin-left: .2em;")#html.img(src: "https://mirrors.creativecommons.org/presskit/icons/by.svg", alt: "", style: "max-width: 1em;max-height:1em;margin-left: .2em;")#html.img(src: "https://mirrors.creativecommons.org/presskit/icons/sa.svg", alt: "", style: "max-width: 1em;max-height:1em;margin-left: .2em;")
 ]
