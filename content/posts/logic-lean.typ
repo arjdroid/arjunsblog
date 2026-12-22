@@ -66,7 +66,13 @@ example (P Q R : Prop): (P ∧ Q ↔ R ∧ Q) ↔ Q → (P ↔ R)  := by
 
 It provides such a nice bridge to functional programming since it's all about partial application and arranging the inputs in the right way.
 
-Doing https://adam.math.hhu.de/g/trequetrum/lean4game-logic/ really drives home the fact that in Lean4 proof terms are just functions; proof = program. The negation world is really nice for this since you're entirely reliant on partial application and currying functions together to build your proof terms. I feel like other approaches which are tactics first (Lean's specialty, after all) did not help me grok the necessary intuition. I need to get around to reading books like PROOF=PROGRAM because I want to get more into automated theorem provers that rely on proof terms rather than tactics. Still, seems like the overwhelming force of popularity, thanks to billions in VC-funded RL hours, have favoured Lean4 as the verification engine. Dunno how well Anthropic's new rust-like language will fare, though again that's more for performant correct code rather than proving theorems.
+Doing https://adam.math.hhu.de/g/trequetrum/lean4game-logic/ really drives home the fact that in Lean4 proof terms are just functions; proof = program. The negation world is really nice for this since you're entirely reliant on partial application and currying functions together to build your proof terms. I feel like other approaches which are tactics first (Lean's specialty, after all) did not help me grok the necessary intuition.
+Knowing that it's just a matter of type-checking, etc. is greatly helpful for my paper-and-pencil proofs too!
 
+I need to get around to reading books like PROOF=PROGRAM because I want to get more into automated theorem provers that rely on proof terms rather than tactics. Still, seems like the overwhelming force of popularity, thanks to billions in VC-funded RL hours, have favoured Lean4 as the verification engine. Dunno how well Anthropic's new rust-like language will fare, though again that's more for performant correct code rather than proving theorems.
+
+Repeatedly typing `exact fun _ => ...` is quite fun; a lot more than just trusting the proofs an AI gives you (even if the kernel says it is worthy).
+
+The forced use of tactics in the redux worlds is rather off-putting to me. It's a lot less satisfying and I feel like I'm reaching around for `intro`'s and `rw`'s in the dark rather than stringing together the functions I need myself.
 ]
 )

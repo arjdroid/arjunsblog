@@ -20,6 +20,7 @@
 #let all = by-date-desc((
   //graphics-fun,
   //silicon-swill,
+  logic-lean,
   typst-sitegen,
   data-portability,
   satan-apple,
